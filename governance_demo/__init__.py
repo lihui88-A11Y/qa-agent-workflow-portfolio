@@ -1,0 +1,1 @@
+"""Minimal Skill governance lock and install simulator."""

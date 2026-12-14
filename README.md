@@ -126,7 +126,9 @@ python3 -m demo.run_demo --json
 | [`examples/`](examples/) | **4 份开箱即用的 JSON 样例** | 对照看正常样例、202 卡死样例、旧评审失效样例、直接入账样例的数据长什么样。 |
 | [`benchmarks/`](benchmarks/) | **假 PASS 拦截率评测集** | `false_pass_cases.json` 含 10 条对抗样本，`eval_gate.py` 严格跑分。 |
 | [`skills/async-iaas-gate/`](skills/async-iaas-gate/) | **AI Skill 工程化范例** | 展示一个合格的 Skill 不只是提示词 `SKILL.md`，还必须带可执行 `verify.sh`。 |
-| [`tests/`](tests/) | **自动化测试集** | `test_gate.py`、`test_ledger.py`、`test_cli.py`。 |
+| [`governance_demo/`](governance_demo/) | **Skill 治理与防污染闭环** | 演示“草稿 → 人工审批 → SHA-256 锁 → 安装”，未审批或被篡改直接拒装。 |
+| [`deploy_sim/`](deploy_sim/) | **断点续跑与设备安全预检** | 演示分阶段部署中断后不重复建资源，且预检阻止覆盖在用/有数据设备。 |
+| [`tests/`](tests/) | **自动化测试集** | `test_gate.py`、`test_ledger.py`、`test_cli.py`、`test_governance_demo.py`、`test_deploy_sim.py`。 |
 | [`docs/`](docs/) | **设计文档与扩展路线** | `architecture.md`（信任边界）、`evidence-contract.md`、`public-skill-roadmap.md`。 |
 | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | **GitHub Actions CI 配置** | 每次 push/PR 自动在 Python 3.10 和 3.12 上跑完所有检查。 |
 
