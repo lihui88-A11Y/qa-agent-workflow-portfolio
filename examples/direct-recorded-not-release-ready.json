@@ -1,0 +1,12 @@
+{
+  "run_id": "daily-run-004",
+  "case_id": "VM-LIFECYCLE-001",
+  "scenario_id": "S01-attach",
+  "outcome": "partial",
+  "environment_id": "synthetic-lab-01",
+  "build_key": "demo-v0.2.0",
+  "notes": "Verified attachment state; cleanup scenario pending in separate run.",
+  "evidence_refs": [
+    "examples/pass-running-vm.json"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "run_id": "example-pass-001",
+  "status": "review_ready",
+  "evidence": {
+    "create_http_status": 202,
+    "create_task_state": "Success",
+    "vm_state": "Running",
+    "nic_state": "Allocated",
+    "cleanup_task_state": "Success",
+    "cleanup_state": "Destroyed",
+    "cleanup_nic_state": "Released",
+    "observations": [
+      "create accepted",
+      "task succeeded",
+      "vm running",
+      "nic allocated",
+      "cleanup verified"
+    ]
+  },
+  "review": {
+    "run_id": "example-pass-001",
+    "evidence_sha256": "beaa1dd80513a645a654946bf00aea041da93193d571784f5cd02f87d3ba8bfa",
+    "decision": "accepted"
+  }
+}

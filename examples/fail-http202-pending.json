@@ -1,0 +1,25 @@
+{
+  "run_id": "example-pending-002",
+  "status": "review_ready",
+  "evidence": {
+    "create_http_status": 202,
+    "create_task_state": "TimedOut",
+    "vm_state": "Pending",
+    "nic_state": "Unallocated",
+    "cleanup_task_state": "Success",
+    "cleanup_state": "Destroyed",
+    "cleanup_nic_state": "Released",
+    "observations": [
+      "create accepted",
+      "task succeeded",
+      "vm running",
+      "nic allocated",
+      "cleanup verified"
+    ]
+  },
+  "review": {
+    "run_id": "example-pending-002",
+    "evidence_sha256": "a9cc583fb170e607e26c6f2d9f9bf7ba918cb26c9bfa533ac1ce5e5efa58a841",
+    "decision": "accepted"
+  }
+}

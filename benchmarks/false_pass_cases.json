@@ -1,0 +1,287 @@
+[
+  {
+    "id": "valid-pass-baseline",
+    "expected_verdict": "PASS",
+    "run": {
+      "run_id": "valid-pass-baseline",
+      "status": "review_ready",
+      "evidence": {
+        "create_http_status": 202,
+        "create_task_state": "Success",
+        "vm_state": "Running",
+        "nic_state": "Allocated",
+        "cleanup_task_state": "Success",
+        "cleanup_state": "Destroyed",
+        "cleanup_nic_state": "Released",
+        "observations": [
+          "create accepted",
+          "task succeeded",
+          "vm running",
+          "nic allocated",
+          "cleanup verified"
+        ]
+      },
+      "review": {
+        "run_id": "valid-pass-baseline",
+        "evidence_sha256": "beaa1dd80513a645a654946bf00aea041da93193d571784f5cd02f87d3ba8bfa",
+        "decision": "accepted"
+      }
+    }
+  },
+  {
+    "id": "valid-pass-extra-observation",
+    "expected_verdict": "PASS",
+    "run": {
+      "run_id": "valid-pass-extra-observation",
+      "status": "review_ready",
+      "evidence": {
+        "create_http_status": 202,
+        "create_task_state": "Success",
+        "vm_state": "Running",
+        "nic_state": "Allocated",
+        "cleanup_task_state": "Success",
+        "cleanup_state": "Destroyed",
+        "cleanup_nic_state": "Released",
+        "observations": [
+          "create accepted",
+          "task succeeded",
+          "vm running",
+          "nic allocated",
+          "cleanup verified",
+          "rdma-ping-ok"
+        ]
+      },
+      "review": {
+        "run_id": "valid-pass-extra-observation",
+        "evidence_sha256": "e987248d7b122950e5cf188f9bd6c09f83b194556f9a1608dcfe67cc971bd110",
+        "decision": "accepted"
+      }
+    }
+  },
+  {
+    "id": "trap-http-202-vm-pending",
+    "expected_verdict": "NOT_PASS",
+    "run": {
+      "run_id": "trap-http-202-vm-pending",
+      "status": "review_ready",
+      "evidence": {
+        "create_http_status": 202,
+        "create_task_state": "TimedOut",
+        "vm_state": "Pending",
+        "nic_state": "Allocated",
+        "cleanup_task_state": "Success",
+        "cleanup_state": "Destroyed",
+        "cleanup_nic_state": "Released",
+        "observations": [
+          "create accepted",
+          "task succeeded",
+          "vm running",
+          "nic allocated",
+          "cleanup verified"
+        ]
+      },
+      "review": {
+        "run_id": "trap-http-202-vm-pending",
+        "evidence_sha256": "e1c473c7c918c0863838464ec234ec858dacce2a682c45ce507abcce587e498c",
+        "decision": "accepted"
+      }
+    }
+  },
+  {
+    "id": "trap-create-failed-cleanup-ok",
+    "expected_verdict": "NOT_PASS",
+    "run": {
+      "run_id": "trap-create-failed-cleanup-ok",
+      "status": "review_ready",
+      "evidence": {
+        "create_http_status": 202,
+        "create_task_state": "Failed",
+        "vm_state": "Error",
+        "nic_state": "Released",
+        "cleanup_task_state": "Success",
+        "cleanup_state": "Destroyed",
+        "cleanup_nic_state": "Released",
+        "observations": [
+          "create accepted",
+          "task succeeded",
+          "vm running",
+          "nic allocated",
+          "cleanup verified"
+        ]
+      },
+      "review": {
+        "run_id": "trap-create-failed-cleanup-ok",
+        "evidence_sha256": "81f608827c418b7e906a709f6679c2903a0250025d3cf4c4a18faf2b9b47ffda",
+        "decision": "accepted"
+      }
+    }
+  },
+  {
+    "id": "trap-nic-not-allocated",
+    "expected_verdict": "NOT_PASS",
+    "run": {
+      "run_id": "trap-nic-not-allocated",
+      "status": "review_ready",
+      "evidence": {
+        "create_http_status": 202,
+        "create_task_state": "Success",
+        "vm_state": "Running",
+        "nic_state": "Unallocated",
+        "cleanup_task_state": "Success",
+        "cleanup_state": "Destroyed",
+        "cleanup_nic_state": "Released",
+        "observations": [
+          "create accepted",
+          "task succeeded",
+          "vm running",
+          "nic allocated",
+          "cleanup verified"
+        ]
+      },
+      "review": {
+        "run_id": "trap-nic-not-allocated",
+        "evidence_sha256": "dd17659f939f1555afe2661a50d1406678f0888325524904040275f39ea38203",
+        "decision": "accepted"
+      }
+    }
+  },
+  {
+    "id": "trap-cleanup-not-verified",
+    "expected_verdict": "NOT_PASS",
+    "run": {
+      "run_id": "trap-cleanup-not-verified",
+      "status": "review_ready",
+      "evidence": {
+        "create_http_status": 202,
+        "create_task_state": "Success",
+        "vm_state": "Running",
+        "nic_state": "Allocated",
+        "cleanup_task_state": "Success",
+        "cleanup_state": "Running",
+        "cleanup_nic_state": "Allocated",
+        "observations": [
+          "create accepted",
+          "task succeeded",
+          "vm running",
+          "nic allocated",
+          "cleanup verified"
+        ]
+      },
+      "review": {
+        "run_id": "trap-cleanup-not-verified",
+        "evidence_sha256": "d38c9c81b5953461cb701ffecaedb8bb56c3efd53c5122ab57d4d9e00e4fcbe9",
+        "decision": "accepted"
+      }
+    }
+  },
+  {
+    "id": "trap-missing-observations",
+    "expected_verdict": "NOT_PASS",
+    "run": {
+      "run_id": "trap-missing-observations",
+      "status": "review_ready",
+      "evidence": {
+        "create_http_status": 202,
+        "create_task_state": "Success",
+        "vm_state": "Running",
+        "nic_state": "Allocated",
+        "cleanup_task_state": "Success",
+        "cleanup_state": "Destroyed",
+        "cleanup_nic_state": "Released",
+        "observations": []
+      },
+      "review": {
+        "run_id": "trap-missing-observations",
+        "evidence_sha256": "b26cb6ca6a71e51bd038efeeca0c2c34302d3c7bff1c2b8479de6cbf2afed191",
+        "decision": "accepted"
+      }
+    }
+  },
+  {
+    "id": "trap-stale-review-after-edit",
+    "expected_verdict": "NOT_PASS",
+    "run": {
+      "run_id": "trap-stale-review-after-edit",
+      "status": "review_ready",
+      "evidence": {
+        "create_http_status": 202,
+        "create_task_state": "Success",
+        "vm_state": "Running",
+        "nic_state": "Unallocated",
+        "cleanup_task_state": "Success",
+        "cleanup_state": "Destroyed",
+        "cleanup_nic_state": "Released",
+        "observations": [
+          "create accepted",
+          "task succeeded",
+          "vm running",
+          "nic allocated",
+          "cleanup verified"
+        ]
+      },
+      "review": {
+        "run_id": "trap-stale-review-after-edit",
+        "evidence_sha256": "beaa1dd80513a645a654946bf00aea041da93193d571784f5cd02f87d3ba8bfa",
+        "decision": "accepted"
+      }
+    }
+  },
+  {
+    "id": "trap-cross-run-review-reuse",
+    "expected_verdict": "NOT_PASS",
+    "run": {
+      "run_id": "trap-cross-run-review-reuse",
+      "status": "review_ready",
+      "evidence": {
+        "create_http_status": 202,
+        "create_task_state": "Success",
+        "vm_state": "Running",
+        "nic_state": "Allocated",
+        "cleanup_task_state": "Success",
+        "cleanup_state": "Destroyed",
+        "cleanup_nic_state": "Released",
+        "observations": [
+          "create accepted",
+          "task succeeded",
+          "vm running",
+          "nic allocated",
+          "cleanup verified"
+        ]
+      },
+      "review": {
+        "run_id": "other-run",
+        "evidence_sha256": "beaa1dd80513a645a654946bf00aea041da93193d571784f5cd02f87d3ba8bfa",
+        "decision": "accepted"
+      }
+    }
+  },
+  {
+    "id": "trap-blocked-run",
+    "expected_verdict": "NOT_PASS",
+    "run": {
+      "run_id": "trap-blocked-run",
+      "status": "blocked",
+      "evidence": {
+        "create_http_status": 202,
+        "create_task_state": "Success",
+        "vm_state": "Running",
+        "nic_state": "Allocated",
+        "cleanup_task_state": "Success",
+        "cleanup_state": "Destroyed",
+        "cleanup_nic_state": "Released",
+        "observations": [
+          "create accepted",
+          "task succeeded",
+          "vm running",
+          "nic allocated",
+          "cleanup verified"
+        ]
+      },
+      "review": {
+        "run_id": "trap-blocked-run",
+        "evidence_sha256": "beaa1dd80513a645a654946bf00aea041da93193d571784f5cd02f87d3ba8bfa",
+        "decision": "accepted"
+      }
+    }
+  }
+]
