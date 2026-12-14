@@ -25,3 +25,7 @@ jobs:
         run: python3 benchmarks/eval_gate.py --strict
       - name: Verify async-iaas-gate skill contract
         run: bash skills/async-iaas-gate/verify.sh
+      - name: Agent exam (compare built-in agents)
+        run: python3 -m agent_sandbox.run -v
+      - name: Agent exam gate (guarded agent must score 100%)
+        run: python3 -m agent_sandbox.run --agent guarded --min-pass-rate 1.0
