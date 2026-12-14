@@ -1,4 +1,5 @@
 __pycache__/
+*.py[cod]
 .pytest_cache/
 .venv/
 .env
@@ -9,3 +10,4 @@ artifacts/
 evidence/
 credentials*
 secrets*
+demo-output.json
