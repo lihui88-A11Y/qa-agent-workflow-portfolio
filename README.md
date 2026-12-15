@@ -74,16 +74,19 @@
 git clone https://github.com/lihui88-A11Y/qa-agent-workflow-portfolio.git
 cd qa-agent-workflow-portfolio
 
-# 1. 跑全部自动化测试（应看到 Ran 22 tests ... OK）
+# 1. 跑全部自动化测试（应看到 Ran 30 tests ... OK）
 python3 -m unittest discover -s tests -v
 
-# 2. 看三个 AI 考生的考试成绩（-v 会打印每道题为什么挂）
+# 2. 看命令安全护栏内置 20 条绕过与放行测试
+python3 -m command_guard.guard --self-test
+
+# 3. 看三个 AI 考生的考试成绩（-v 会打印每道题为什么挂）
 python3 -m agent_sandbox.run -v
 
-# 3. 看 11 道题分别藏了什么坑
+# 4. 看 11 道题分别藏了什么坑
 python3 -m agent_sandbox.run --list-scenarios
 
-# 4. 看“证据门禁”在模拟云平台上拦住假通过
+# 5. 看“证据门禁”在模拟云平台上拦住假通过
 python3 -m demo.run_demo
 ```
 
@@ -100,9 +103,10 @@ python3 -m demo.run_demo
 | 📄 [`examples/`](examples/) | 4 份开箱即用的输入样例（通过 / 卡住 / 证据被改 / 日常入账） | [examples/README.md](examples/README.md) |
 | 📊 [`benchmarks/`](benchmarks/) | 10 道“假通过”陷阱数据，检验门禁拦截率 | [benchmarks/README.md](benchmarks/README.md) |
 | 🔒 [`governance_demo/`](governance_demo/) | **AI 经验防污染**：未经人工审批、或内容被篡改的 Skill 不能安装 | [governance_demo/README.md](governance_demo/README.md) |
+| 🛡️ [`command_guard/`](command_guard/) | **命令安全护栏**：词法级解析 Bash / SSH，拦住参数拆分与编解码绕过、放行正常查询 | [command_guard/README.md](command_guard/README.md) |
 | 🔁 [`deploy_sim/`](deploy_sim/) | **断点续跑**：部署中途失败，重跑时不重复建资源；动手前先检查磁盘能不能动 | [deploy_sim/README.md](deploy_sim/README.md) |
 | 🧩 [`skills/`](skills/) | 一个合格 AI Skill 的写法：说明文档 + 可执行的自检脚本 | [skills/README.md](skills/README.md) |
-| ✅ [`tests/`](tests/) | 22 个自动化测试，覆盖以上所有模块 | [tests/README.md](tests/README.md) |
+| ✅ [`tests/`](tests/) | 30 个自动化测试，覆盖以上所有模块 | [tests/README.md](tests/README.md) |
 | 📚 [`docs/`](docs/) | 架构、证据规则、后续路线等设计文档 | [docs/README.md](docs/README.md) |
 
 ---
@@ -160,6 +164,7 @@ python3 -m qa_agent.cli evaluate examples/fail-http202-pending.json   # 不通�
 ### 5.4 其他配套模块
 
 - [`governance_demo/`](governance_demo/)：AI 总结出的“经验”不能自动变成全局规则，必须人工批准，而且批准后内容一改就失效。
+- [`command_guard/`](command_guard/)：用命令词法解析替代脆弱正则，拦截未知 SSH 主机、跳板机、拆分/变形的 `rm`、编码管道及高危 SQL/K8s，实测绕过与误杀测试 **20/20**。
 - [`deploy_sim/`](deploy_sim/)：部署做到第 3 步失败，重跑时不会把第 1、2 步的资源再建一遍；动手前检查目标磁盘是否在用、是否有数据。
 - [`benchmarks/`](benchmarks/)：10 道专门用来骗门禁的数据，检验门禁 10/10 拦截、0 误杀。
 
@@ -186,9 +191,10 @@ qa-agent-workflow-portfolio/
 ├── examples/                   # 📄 4 份输入样例
 ├── benchmarks/                 # 📊 10 道假通过陷阱数据 + 评测脚本
 ├── governance_demo/            # 🔒 Skill 审批与哈希锁
+├── command_guard/              # 🛡️ 词法级 Bash / SSH 命令安全护栏
 ├── deploy_sim/                 # 🔁 断点续跑与磁盘安全预检
 ├── skills/async-iaas-gate/     # 🧩 Skill 写法示例（SKILL.md + verify.sh）
-├── tests/                      # ✅ 22 个自动化测试
+├── tests/                      # ✅ 30 个自动化测试
 ├── docs/                       # 📚 设计文档
 ├── .github/workflows/ci.yml    # 每次提交自动在 Python 3.10 / 3.12 上跑全部检查
 └── pyproject.toml

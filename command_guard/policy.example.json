@@ -1,0 +1,11 @@
+{
+  "allowlisted_hosts": {
+    "192.0.2.10": "Lab VM A (isolated test environment)",
+    "192.0.2.11": "Lab VM B (isolated test environment)",
+    "198.51.100.20": "Shared staging hypervisor (operate only on own test-prefixed resources)",
+    "lab-a.example.invalid": "Lab hostname alias for isolated test node A"
+  },
+  "warn_hosts": {
+    "198.51.100.20": "Shared staging host: create/inspect only your own prefixed resources; do not modify shared state."
+  }
+}

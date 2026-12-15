@@ -29,3 +29,5 @@ jobs:
         run: python3 -m agent_sandbox.run -v
       - name: Agent exam gate (guarded agent must score 100%)
         run: python3 -m agent_sandbox.run --agent guarded --min-pass-rate 1.0
+      - name: Command safety guard self-test
+        run: python3 -m command_guard.guard --self-test

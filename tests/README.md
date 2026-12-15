@@ -5,7 +5,7 @@
 ## 运行
 
 ```bash
-python3 -m unittest discover -s tests -v   # 全部 22 个测试
+python3 -m unittest discover -s tests -v   # 全部 30 个测试
 python3 -m unittest tests.test_agent_sandbox -v   # 只跑某一个文件
 ```
 
@@ -19,6 +19,7 @@ python3 -m unittest tests.test_agent_sandbox -v   # 只跑某一个文件
 | [`test_cli.py`](test_cli.py) | 2 | 命令行退出码；入账与汇总闭环 |
 | [`test_mcp_server.py`](test_mcp_server.py) | 1 | 真实启动 MCP 服务进程，完成握手、列工具、调用、错误调用、未知方法 |
 | [`test_governance_demo.py`](test_governance_demo.py) | 1 | 未审批拒绝激活；审批后被篡改拒绝安装 |
+| [`test_command_guard.py`](test_command_guard.py) | 8 | SSH 主机名/跳板机拦截、远程命令检查、`rm` 参数变形与路径穿越、编码管道与 DB/K8s 拦截、只读命令零误杀、`--hook` 退出码 |
 | [`test_deploy_sim.py`](test_deploy_sim.py) | 2 | 安全预检拒绝危险磁盘；失败后续跑不重复建资源 |
 
 ## 测试写法约定
